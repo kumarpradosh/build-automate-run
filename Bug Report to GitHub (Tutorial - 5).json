@@ -1,0 +1,128 @@
+{
+  "name": "Bug Report to GitHub (Tutorial - 5)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "report-bug",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "348f276d-56ad-4fd5-a467-4c55754e08e5",
+      "name": "Webhook",
+      "webhookId": "fa6d806d-9b76-45de-8872-415bab1fc01b"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7f43d6bf-774d-42ec-9b21-cf033d4abd12",
+              "name": "title",
+              "value": "={{ $json.body.bug_title }}",
+              "type": "string"
+            },
+            {
+              "id": "354ac0aa-1b7b-44af-8ba0-c22d45c3c46a",
+              "name": "body",
+              "value": "=**User:** {{$json[\"body\"][\"user\"]}}  **Email:** {{$json[\"body\"][\"email\"]}}  **Description:** {{$json[\"body\"][\"bug_description\"]}}  **Device / Browser Info:** {{$json[\"body\"][\"device_info\"]}}  **Screenshot:** {{$json[\"body\"][\"screenshot_url\"]}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "6a1cf33f-6eb0-466b-88d6-7f1f4a3b6c99",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "owner": {
+          "__rl": true,
+          "value": "kumarpradosh",
+          "mode": "list",
+          "cachedResultName": "kumarpradosh",
+          "cachedResultUrl": "https://github.com/kumarpradosh"
+        },
+        "repository": {
+          "__rl": true,
+          "value": "bug-tracking",
+          "mode": "list",
+          "cachedResultName": "bug-tracking",
+          "cachedResultUrl": "https://github.com/kumarpradosh/bug-tracking"
+        },
+        "title": "={{ $json.title }}",
+        "body": "={{ $json.body }}",
+        "labels": [
+          {
+            "label": "Label 1: bug Label 2: auto-generated"
+          }
+        ],
+        "assignees": []
+      },
+      "type": "n8n-nodes-base.github",
+      "typeVersion": 1.1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "9984f547-1f8e-446d-a4ac-86e19a1049c8",
+      "name": "Create an issue",
+      "webhookId": "2baf5a96-6dc1-4bce-8f40-655dbe08388d",
+      "credentials": {
+        "githubApi": {
+          "id": "rlBYDf4kbDiYGzsS",
+          "name": "GitHub account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Create an issue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "e5640aca-9e17-42e3-82e3-effb4439a78e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "58141d6683442c8e44a944c72cb2a0b789c9b894280f6971c983d692e13c81bd"
+  },
+  "id": "QKpS5VJwRs609LC8",
+  "tags": []
+}

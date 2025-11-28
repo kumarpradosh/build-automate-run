@@ -1,0 +1,85 @@
+{
+  "name": "Send Test Email (Tutorial-1)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## For all the shortcuts\n**Double click** to edit me. [shortcuts](https://docs.n8n.io/keyboard-shortcuts/)"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -624,
+        -416
+      ],
+      "typeVersion": 1,
+      "id": "6cfd8131-bf79-4f4a-8ab4-55420ce67071",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -768,
+        -224
+      ],
+      "id": "7161a9a4-9943-45cc-adc7-7b38f6292f16",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "sendTo": "unfussythoughts@gmail.com",
+        "subject": "Hello World!",
+        "emailType": "text",
+        "message": "Hi , How are you?",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        -336,
+        -224
+      ],
+      "id": "b9f5811d-87f9-4e19-9f24-2c269eb61c95",
+      "name": "Send a message",
+      "webhookId": "098a032e-57c0-4f8f-8244-c8d9a530209d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ZE2sXhagFqRc4O1G",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "2358a603-c45f-4302-9c8d-dd9f5c7ea96d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "58141d6683442c8e44a944c72cb2a0b789c9b894280f6971c983d692e13c81bd"
+  },
+  "id": "ko6IKegsP9nttm3r",
+  "tags": [
+    {
+      "name": "workflow",
+      "id": "YGouNNR7y974XzQM",
+      "updatedAt": "2025-11-28T11:49:41.933Z",
+      "createdAt": "2025-11-28T11:49:41.933Z"
+    }
+  ]
+}

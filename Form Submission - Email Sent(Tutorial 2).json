@@ -1,0 +1,197 @@
+{
+  "name": "Form Submission - Email Sent(Tutorial 2)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## First automation to work on nodes and configuration"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -192,
+        -256
+      ],
+      "id": "0f69a10c-4cb4-440b-8396-e868cfba36fd",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "formTitle": "Pradosh Trainig Consultation",
+        "formDescription": "Hi , Everyone . You could fill this form in case you would like to reach out for AI/ML Training",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "What is your name?",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "What do you do?",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Student"
+                  },
+                  {
+                    "option": "Job"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": true
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        -352,
+        -32
+      ],
+      "id": "2a5c60fc-a25d-41a6-aae4-41e9ad5543cf",
+      "name": "On form submission",
+      "webhookId": "6b045296-8cc5-4d48-afe3-41d6561485e1"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1c_PYNu7c9tuFi3Euq8FucHo8Fj0H2w3eo7x5bmxySdw",
+          "mode": "list",
+          "cachedResultName": "Automated Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1c_PYNu7c9tuFi3Euq8FucHo8Fj0H2w3eo7x5bmxySdw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1263818852,
+          "mode": "list",
+          "cachedResultName": "First Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1c_PYNu7c9tuFi3Euq8FucHo8Fj0H2w3eo7x5bmxySdw/edit#gid=1263818852"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json['What is your name?'] }}",
+            "Service": "={{ $json['What do you do?'] }}",
+            "Time": "={{ $json.submittedAt }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Service",
+              "displayName": "Service",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Time",
+              "displayName": "Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -144,
+        -32
+      ],
+      "id": "6987c173-f67e-44b3-85f6-d1e28a7c6084",
+      "name": "Append row in sheet",
+      "notesInFlow": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "0oBzSyPsAau1cm1H",
+          "name": "Google Sheets account"
+        }
+      },
+      "notes": "My First Sheet"
+    },
+    {
+      "parameters": {
+        "sendTo": "unfussythoughts@gmail.com",
+        "subject": "Form Lead Update",
+        "emailType": "text",
+        "message": "=Hi Pradosh,\n\nThere is a a new lead on the form \n{{ $json.Name }}\n\n{{ $('On form submission').item.json['What is your name?'] }}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        64,
+        -32
+      ],
+      "id": "82a35667-b748-4781-b7a1-0b3f0672e473",
+      "name": "Send a message",
+      "webhookId": "ff2c3f97-2cb1-4ea1-983a-431cd8d33ef9",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "ZE2sXhagFqRc4O1G",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "253d6f46-c8ed-4e5e-9910-27273918ef6e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "58141d6683442c8e44a944c72cb2a0b789c9b894280f6971c983d692e13c81bd"
+  },
+  "id": "phFwuH8zoZ27FOo1",
+  "tags": []
+}
